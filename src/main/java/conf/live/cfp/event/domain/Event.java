@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 public final class Event {
 
+	public static final int NAME_MAX_LENGTH = 150;
+
 	private final EventId id;
 	private final String name;
 	private final LocalDate date;
@@ -21,9 +23,22 @@ public final class Event {
 		return new Event(id, name, date, cfpDeadline);
 	}
 
-	/** Creates a new event, enforcing the creation invariants. Placeholder until Phase 1. */
+	/** Creates a new event, enforcing the creation invariants. */
 	public static Event create(EventId id, String name, LocalDate date, LocalDate cfpDeadline) {
-		throw new UnsupportedOperationException("Phase 1");
+		require(id != null, "event id is required");
+		require(date != null, "event date is required");
+		require(cfpDeadline != null, "CFP deadline is required");
+		require(!cfpDeadline.isAfter(date), "CFP deadline must not be after the event date");
+		require(name != null && !name.isBlank(), "event name is required");
+		String trimmed = name.strip();
+		require(trimmed.length() <= NAME_MAX_LENGTH, "event name must not exceed " + NAME_MAX_LENGTH + " characters");
+		return new Event(id, trimmed, date, cfpDeadline);
+	}
+
+	private static void require(boolean condition, String message) {
+		if (!condition) {
+			throw new InvalidEventException(message);
+		}
 	}
 
 	public EventId id() {
