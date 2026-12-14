@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Import;
 
 import jakarta.persistence.EntityManager;
 
-import conf.live.cfp.proposal.domain.ConferenceId;
+import conf.live.cfp.proposal.domain.EventId;
 import conf.live.cfp.proposal.domain.Proposal;
 import conf.live.cfp.proposal.domain.ProposalId;
 import conf.live.cfp.proposal.domain.SpeakerId;
@@ -29,7 +29,7 @@ class ProposalPersistenceAdapterTest {
 
 	@Test
 	void savesAndReloadsAProposal() {
-		Proposal proposal = Proposal.create(ProposalId.generate(), new ConferenceId(UUID.randomUUID()),
+		Proposal proposal = Proposal.create(ProposalId.generate(), new EventId(UUID.randomUUID()),
 				new SpeakerId(UUID.randomUUID()), "Hexagonal in practice", "A talk about ports and adapters.",
 				Instant.parse("2026-12-14T08:00:00Z"));
 

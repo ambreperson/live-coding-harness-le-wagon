@@ -12,7 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import conf.live.cfp.proposal.application.port.in.CreateProposalCommand;
-import conf.live.cfp.proposal.domain.ConferenceId;
+import conf.live.cfp.proposal.domain.EventId;
 import conf.live.cfp.proposal.domain.InvalidProposalException;
 import conf.live.cfp.proposal.domain.Proposal;
 import conf.live.cfp.proposal.domain.ProposalStatus;
@@ -32,7 +32,7 @@ class CreateProposalServiceTest {
 
 	@Test
 	void createsAndStoresADraftProposal() {
-		var command = new CreateProposalCommand(new ConferenceId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
+		var command = new CreateProposalCommand(new EventId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
 				"Hexagonal in practice", "A talk about ports and adapters.");
 
 		Proposal created = service.create(command);
@@ -46,7 +46,7 @@ class CreateProposalServiceTest {
 
 	@Test
 	void generatesADistinctIdForEachProposal() {
-		var command = new CreateProposalCommand(new ConferenceId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
+		var command = new CreateProposalCommand(new EventId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
 				"Title", "Description");
 
 		Proposal first = service.create(command);
@@ -58,7 +58,7 @@ class CreateProposalServiceTest {
 
 	@Test
 	void storesNothingWhenTheProposalIsInvalid() {
-		var command = new CreateProposalCommand(new ConferenceId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
+		var command = new CreateProposalCommand(new EventId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
 				" ", "Description");
 
 		assertThatThrownBy(() -> service.create(command)).isInstanceOf(InvalidProposalException.class);

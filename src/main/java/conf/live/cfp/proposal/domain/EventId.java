@@ -2,10 +2,10 @@ package conf.live.cfp.proposal.domain;
 
 import java.util.UUID;
 
-/** Reference to a conference, which is owned by another domain. */
-public record ConferenceId(UUID value) {
+/** Reference to an event, owned by the event domain. */
+public record EventId(UUID value) {
 
-	public ConferenceId {
+	public EventId {
 		if (value == null) {
 			throw new InvalidProposalException("conference id is required");
 		}

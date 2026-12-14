@@ -8,14 +8,14 @@ public final class Proposal {
 	public static final int DESCRIPTION_MAX_LENGTH = 3000;
 
 	private final ProposalId id;
-	private final ConferenceId conferenceId;
+	private final EventId conferenceId;
 	private final SpeakerId speakerId;
 	private final String title;
 	private final String description;
 	private final ProposalStatus status;
 	private final Instant createdAt;
 
-	private Proposal(ProposalId id, ConferenceId conferenceId, SpeakerId speakerId, String title, String description,
+	private Proposal(ProposalId id, EventId conferenceId, SpeakerId speakerId, String title, String description,
 			ProposalStatus status, Instant createdAt) {
 		this.id = id;
 		this.conferenceId = conferenceId;
@@ -27,7 +27,7 @@ public final class Proposal {
 	}
 
 	/** Creates a new proposal in its initial state, enforcing the creation invariants. */
-	public static Proposal create(ProposalId id, ConferenceId conferenceId, SpeakerId speakerId, String title,
+	public static Proposal create(ProposalId id, EventId conferenceId, SpeakerId speakerId, String title,
 			String description, Instant createdAt) {
 		require(id != null, "proposal id is required");
 		require(conferenceId != null, "conference id is required");
@@ -38,7 +38,7 @@ public final class Proposal {
 	}
 
 	/** Rebuilds a proposal from its persisted state, without replaying creation rules. */
-	public static Proposal restore(ProposalId id, ConferenceId conferenceId, SpeakerId speakerId, String title,
+	public static Proposal restore(ProposalId id, EventId conferenceId, SpeakerId speakerId, String title,
 			String description, ProposalStatus status, Instant createdAt) {
 		return new Proposal(id, conferenceId, speakerId, title, description, status, createdAt);
 	}
@@ -60,7 +60,7 @@ public final class Proposal {
 		return id;
 	}
 
-	public ConferenceId conferenceId() {
+	public EventId conferenceId() {
 		return conferenceId;
 	}
 

@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class ProposalTest {
 
 	private static final ProposalId ID = new ProposalId(UUID.fromString("11111111-1111-1111-1111-111111111111"));
-	private static final ConferenceId CONFERENCE_ID = new ConferenceId(UUID.fromString("22222222-2222-2222-2222-222222222222"));
+	private static final EventId CONFERENCE_ID = new EventId(UUID.fromString("22222222-2222-2222-2222-222222222222"));
 	private static final SpeakerId SPEAKER_ID = new SpeakerId(UUID.fromString("33333333-3333-3333-3333-333333333333"));
 	private static final Instant NOW = Instant.parse("2026-12-14T08:00:00Z");
 

@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Component;
 
 import conf.live.cfp.proposal.application.port.out.ProposalRepository;
-import conf.live.cfp.proposal.domain.ConferenceId;
+import conf.live.cfp.proposal.domain.EventId;
 import conf.live.cfp.proposal.domain.Proposal;
 import conf.live.cfp.proposal.domain.ProposalId;
 import conf.live.cfp.proposal.domain.SpeakerId;
@@ -37,7 +37,7 @@ class ProposalPersistenceAdapter implements ProposalRepository {
 	}
 
 	private static Proposal toDomain(ProposalJpaEntity entity) {
-		return Proposal.restore(new ProposalId(entity.getId()), new ConferenceId(entity.getConferenceId()),
+		return Proposal.restore(new ProposalId(entity.getId()), new EventId(entity.getConferenceId()),
 				new SpeakerId(entity.getSpeakerId()), entity.getTitle(), entity.getDescription(), entity.getStatus(),
 				entity.getCreatedAt());
 	}

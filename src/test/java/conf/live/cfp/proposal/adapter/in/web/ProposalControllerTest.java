@@ -20,7 +20,7 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 import conf.live.cfp.proposal.application.port.in.CreateProposalCommand;
 import conf.live.cfp.proposal.application.port.in.CreateProposalUseCase;
-import conf.live.cfp.proposal.domain.ConferenceId;
+import conf.live.cfp.proposal.domain.EventId;
 import conf.live.cfp.proposal.domain.InvalidProposalException;
 import conf.live.cfp.proposal.domain.Proposal;
 import conf.live.cfp.proposal.domain.ProposalId;
@@ -43,7 +43,7 @@ class ProposalControllerTest {
 	@Test
 	void createsAProposalAndReturns201WithLocation() {
 		given(createProposal.create(any())).willReturn(Proposal.create(new ProposalId(PROPOSAL_ID),
-				new ConferenceId(CONFERENCE_ID), new SpeakerId(SPEAKER_ID), "Hexagonal in practice",
+				new EventId(CONFERENCE_ID), new SpeakerId(SPEAKER_ID), "Hexagonal in practice",
 				"A talk about ports and adapters.", NOW));
 
 		var result = mvc.post().uri("/proposals").contentType(MediaType.APPLICATION_JSON).content("""
@@ -66,7 +66,7 @@ class ProposalControllerTest {
 
 		ArgumentCaptor<CreateProposalCommand> command = ArgumentCaptor.forClass(CreateProposalCommand.class);
 		verify(createProposal).create(command.capture());
-		assertThat(command.getValue()).isEqualTo(new CreateProposalCommand(new ConferenceId(CONFERENCE_ID),
+		assertThat(command.getValue()).isEqualTo(new CreateProposalCommand(new EventId(CONFERENCE_ID),
 				new SpeakerId(SPEAKER_ID), "Hexagonal in practice", "A talk about ports and adapters."));
 	}
 

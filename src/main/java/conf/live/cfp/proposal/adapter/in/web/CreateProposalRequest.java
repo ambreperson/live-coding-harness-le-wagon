@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import conf.live.cfp.proposal.application.port.in.CreateProposalCommand;
-import conf.live.cfp.proposal.domain.ConferenceId;
+import conf.live.cfp.proposal.domain.EventId;
 import conf.live.cfp.proposal.domain.SpeakerId;
 
 /** Field presence is checked here to report every missing field at once; business rules (lengths...) stay in the domain. */
@@ -14,6 +14,6 @@ record CreateProposalRequest(@NotNull UUID conferenceId, @NotNull UUID speakerId
 		@NotBlank String description) {
 
 	CreateProposalCommand toCommand() {
-		return new CreateProposalCommand(new ConferenceId(conferenceId), new SpeakerId(speakerId), title, description);
+		return new CreateProposalCommand(new EventId(conferenceId), new SpeakerId(speakerId), title, description);
 	}
 }
