@@ -57,6 +57,31 @@ class CreateProposalServiceTest {
 	}
 
 	@Test
+	void should_refuse_a_proposal_for_an_unknown_event() {
+		var serviceWithoutEvents = new CreateProposalService(repository, eventId -> false,
+				Clock.fixed(NOW, ZoneOffset.UTC));
+		var command = new CreateProposalCommand(new EventId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
+				"Title", "Description");
+
+		assertThatThrownBy(() -> serviceWithoutEvents.create(command)).isInstanceOf(InvalidProposalException.class)
+				.hasMessage("event not found");
+		assertThat(repository.count()).isZero();
+	}
+
+	@Test
+	void should_store_a_proposal_for_a_known_event() {
+		var eventId = new EventId(UUID.randomUUID());
+		var serviceWithEvents = new CreateProposalService(repository, id -> id.equals(eventId),
+				Clock.fixed(NOW, ZoneOffset.UTC));
+		var command = new CreateProposalCommand(eventId, new SpeakerId(UUID.randomUUID()), "Title", "Description");
+
+		Proposal created = serviceWithEvents.create(command);
+
+		assertThat(created.eventId()).isEqualTo(eventId);
+		assertThat(repository.findById(created.id())).contains(created);
+	}
+
+	@Test
 	void storesNothingWhenTheProposalIsInvalid() {
 		var command = new CreateProposalCommand(new EventId(UUID.randomUUID()), new SpeakerId(UUID.randomUUID()),
 				" ", "Description");
