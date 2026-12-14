@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 public final class Event {
 
+	public static final int NAME_MAX_LENGTH = 150;
+
 	private final EventId id;
 	private final String name;
 	private final LocalDate date;
@@ -21,9 +23,12 @@ public final class Event {
 		return new Event(id, name, date, cfpDeadline);
 	}
 
-	/** Creates a new event, enforcing the creation invariants. Placeholder until Phase 1. */
+	/** Creates a new event, enforcing the creation invariants. */
 	public static Event create(EventId id, String name, LocalDate date, LocalDate cfpDeadline) {
-		throw new UnsupportedOperationException("Phase 1");
+		if (name == null || name.isBlank()) {
+			throw new InvalidEventException("event name is required");
+		}
+		return new Event(id, name.strip(), date, cfpDeadline);
 	}
 
 	public EventId id() {

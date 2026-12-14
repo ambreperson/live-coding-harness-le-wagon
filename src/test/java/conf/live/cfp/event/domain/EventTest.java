@@ -1,0 +1,21 @@
+package conf.live.cfp.event.domain;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import org.junit.jupiter.api.Test;
+
+class EventTest {
+
+	private static final EventId ID = new EventId(UUID.fromString("11111111-1111-1111-1111-111111111111"));
+	private static final LocalDate DATE = LocalDate.of(2027, 3, 10);
+	private static final LocalDate CFP_DEADLINE = LocalDate.of(2027, 1, 15);
+
+	@Test
+	void should_reject_a_blank_name() {
+		assertThatThrownBy(() -> Event.create(ID, "   ", DATE, CFP_DEADLINE))
+				.isInstanceOf(InvalidEventException.class);
+	}
+}
