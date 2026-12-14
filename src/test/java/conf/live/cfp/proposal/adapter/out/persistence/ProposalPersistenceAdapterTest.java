@@ -41,6 +41,19 @@ class ProposalPersistenceAdapterTest {
 	}
 
 	@Test
+	void should_persist_and_reload_the_event_id() {
+		var eventId = new EventId(UUID.randomUUID());
+		Proposal proposal = Proposal.create(ProposalId.generate(), eventId, new SpeakerId(UUID.randomUUID()),
+				"Hexagonal in practice", "A talk about ports and adapters.", Instant.parse("2026-12-14T08:00:00Z"));
+
+		adapter.save(proposal);
+		entityManager.flush();
+		entityManager.clear();
+
+		assertThat(adapter.findById(proposal.id())).get().extracting(Proposal::eventId).isEqualTo(eventId);
+	}
+
+	@Test
 	void returnsEmptyWhenTheProposalDoesNotExist() {
 		assertThat(adapter.findById(ProposalId.generate())).isEmpty();
 	}
