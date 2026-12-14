@@ -27,7 +27,7 @@ class CreateProposalServiceTest {
 
 	@BeforeEach
 	void setUp() {
-		service = new CreateProposalService(repository, Clock.fixed(NOW, ZoneOffset.UTC));
+		service = new CreateProposalService(repository, eventId -> true, Clock.fixed(NOW, ZoneOffset.UTC));
 	}
 
 	@Test
