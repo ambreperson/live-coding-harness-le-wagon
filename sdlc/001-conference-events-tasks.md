@@ -114,4 +114,4 @@ _Dépend de : Phases 1 à 5, toutes. Aucune parallélisation possible : c'est la
 - [x] GREEN : vérifier que le test passe avec le câblage réel (sinon corriger le câblage)
 - [x] Vérifier que les tests d'architecture génériques (`src/test/java/conf/live/cfp/architecture/`) couvrent `conf.live.cfp.event` : lancer `./mvnw -o test -Dtest='conf.live.cfp.architecture.*'` et contrôler dans les règles que le domaine `event` est scanné ; ne pas modifier `HexagonalArchitectureTest` si c'est le cas
 - [x] Lancer la suite complète `./mvnw -o test` : tous les tests doivent être verts, consigner le nombre de tests dans la description de la PR
-- [ ] Demander à l'agent `documenter` de mettre à jour `README.md` et `ARCHITECTURE.md` (nouveaux endpoints `POST /events` et `GET /events`, domaine `event`, rattachement des propositions par `eventId`) en lui donnant un résumé du changement
+- [x] Demander à l'agent `documenter` de mettre à jour `README.md` et `ARCHITECTURE.md` (nouveaux endpoints `POST /events` et `GET /events`, domaine `event`, rattachement des propositions par `eventId`) en lui donnant un résumé du changement
