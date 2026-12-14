@@ -31,6 +31,9 @@ public final class Event {
 		if (date == null) {
 			throw new InvalidEventException("event date is required");
 		}
+		if (cfpDeadline == null) {
+			throw new InvalidEventException("CFP deadline is required");
+		}
 		String trimmed = name.strip();
 		if (trimmed.length() > NAME_MAX_LENGTH) {
 			throw new InvalidEventException("event name must not exceed " + NAME_MAX_LENGTH + " characters");
