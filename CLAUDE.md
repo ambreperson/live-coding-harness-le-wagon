@@ -67,7 +67,7 @@ Architecture rules are ArchUnit rules (`com.tngtech.archunit`). Each new rule ne
 ## Traps
 
 - Adapters, DTOs, JPA entities and the config classes are package-private: their tests must sit in the same package.
-- `ProposalExceptionHandler` and `EventExceptionHandler` only map `MethodArgumentNotValidException` and their own domain exception, and each is scoped to its web package (`basePackageClasses`). A malformed UUID or JSON gets Spring Boot's default `400` body, not a `ProblemDetail`.
+- `ProposalExceptionHandler` and `EventExceptionHandler` only map `MethodArgumentNotValidException` and their own domain exception, and each is scoped to its web package (`basePackageClasses`). A malformed UUID, a date that is not `yyyy-MM-dd`, or malformed JSON gets Spring Boot's default `400` body, not a `ProblemDetail`.
 - The messages under `errors` come from Bean Validation and follow the JVM locale (French on a French machine): assert on the field keys, not the text.
 - `ProposalRepository.findById` has no use case yet (only tests call it). `GET /proposals/{id}` and `GET /events/{id}` answer 404.
 - `EventCatalog` is bound as a lambda in `EventCatalogConfiguration`, so the ArchUnit rule on outbound port implementations does not see it.

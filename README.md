@@ -77,7 +77,7 @@ The `Location` header points to `GET /events/{id}`, which is not implemented yet
 
 ### `GET /events`
 
-Lists all events, sorted by date in ascending order. Answers `200 OK` with an empty array when no event exists.
+Lists all events, sorted by date in ascending order. Events on the same date have no defined order. Answers `200 OK` with an empty array when no event exists.
 
 Response:
 
@@ -159,7 +159,7 @@ Errors (`400 Bad Request`, `application/problem+json`):
   {"detail": "title must not exceed 150 characters", "instance": "/proposals", "status": 400, "title": "Bad Request"}
   ```
 
-- A malformed UUID or malformed JSON also gives `400`, but with Spring Boot's default error body, not a problem document.
+- A malformed UUID, a date that is not `yyyy-MM-dd`, or malformed JSON also gives `400`, but with Spring Boot's default error body (`timestamp`, `status`, `error`, `path`), not a problem document.
 
 The `Location` header points to `GET /proposals/{id}`, which is not implemented yet (see limitations).
 
