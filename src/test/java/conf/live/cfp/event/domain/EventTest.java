@@ -1,5 +1,6 @@
 package conf.live.cfp.event.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
@@ -17,5 +18,12 @@ class EventTest {
 	void should_reject_a_blank_name() {
 		assertThatThrownBy(() -> Event.create(ID, "   ", DATE, CFP_DEADLINE))
 				.isInstanceOf(InvalidEventException.class);
+	}
+
+	@Test
+	void should_store_the_name_trimmed() {
+		Event event = Event.create(ID, "  Devoxx  ", DATE, CFP_DEADLINE);
+
+		assertThat(event.name()).isEqualTo("Devoxx");
 	}
 }
