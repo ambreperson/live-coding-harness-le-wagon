@@ -26,4 +26,12 @@ class EventTest {
 
 		assertThat(event.name()).isEqualTo("Devoxx");
 	}
+
+	@Test
+	void should_reject_a_name_longer_than_150_characters() {
+		String tooLong = "a".repeat(151);
+
+		assertThatThrownBy(() -> Event.create(ID, tooLong, DATE, CFP_DEADLINE))
+				.isInstanceOf(InvalidEventException.class);
+	}
 }

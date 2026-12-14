@@ -28,7 +28,11 @@ public final class Event {
 		if (name == null || name.isBlank()) {
 			throw new InvalidEventException("event name is required");
 		}
-		return new Event(id, name.strip(), date, cfpDeadline);
+		String trimmed = name.strip();
+		if (trimmed.length() > NAME_MAX_LENGTH) {
+			throw new InvalidEventException("event name must not exceed " + NAME_MAX_LENGTH + " characters");
+		}
+		return new Event(id, trimmed, date, cfpDeadline);
 	}
 
 	public EventId id() {
