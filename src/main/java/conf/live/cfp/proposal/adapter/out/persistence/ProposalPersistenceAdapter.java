@@ -31,13 +31,13 @@ class ProposalPersistenceAdapter implements ProposalRepository {
 	}
 
 	private static ProposalJpaEntity toEntity(Proposal proposal) {
-		return new ProposalJpaEntity(proposal.id().value(), proposal.conferenceId().value(),
+		return new ProposalJpaEntity(proposal.id().value(), proposal.eventId().value(),
 				proposal.speakerId().value(), proposal.title(), proposal.description(), proposal.status(),
 				proposal.createdAt());
 	}
 
 	private static Proposal toDomain(ProposalJpaEntity entity) {
-		return Proposal.restore(new ProposalId(entity.getId()), new EventId(entity.getConferenceId()),
+		return Proposal.restore(new ProposalId(entity.getId()), new EventId(entity.getEventId()),
 				new SpeakerId(entity.getSpeakerId()), entity.getTitle(), entity.getDescription(), entity.getStatus(),
 				entity.getCreatedAt());
 	}

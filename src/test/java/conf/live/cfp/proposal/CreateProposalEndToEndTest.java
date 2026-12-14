@@ -30,12 +30,12 @@ class CreateProposalEndToEndTest {
 
 	@Test
 	void aSubmittedProposalIsPersistedAsADraft() throws Exception {
-		UUID conferenceId = UUID.randomUUID();
+		UUID eventId = UUID.randomUUID();
 		UUID speakerId = UUID.randomUUID();
 
 		var result = mvc.post().uri("/proposals").contentType(MediaType.APPLICATION_JSON).content("""
-				{"conferenceId": "%s", "speakerId": "%s", "title": "Hexagonal in practice", "description": "Ports and adapters."}
-				""".formatted(conferenceId, speakerId)).exchange();
+				{"eventId": "%s", "speakerId": "%s", "title": "Hexagonal in practice", "description": "Ports and adapters."}
+				""".formatted(eventId, speakerId)).exchange();
 
 		assertThat(result).hasStatus(HttpStatus.CREATED);
 		String id = JsonPath.read(result.getResponse().getContentAsString(), "$.id");

@@ -10,10 +10,10 @@ import conf.live.cfp.proposal.domain.EventId;
 import conf.live.cfp.proposal.domain.SpeakerId;
 
 /** Field presence is checked here to report every missing field at once; business rules (lengths...) stay in the domain. */
-record CreateProposalRequest(@NotNull UUID conferenceId, @NotNull UUID speakerId, @NotBlank String title,
+record CreateProposalRequest(@NotNull UUID eventId, @NotNull UUID speakerId, @NotBlank String title,
 		@NotBlank String description) {
 
 	CreateProposalCommand toCommand() {
-		return new CreateProposalCommand(new EventId(conferenceId), new SpeakerId(speakerId), title, description);
+		return new CreateProposalCommand(new EventId(eventId), new SpeakerId(speakerId), title, description);
 	}
 }

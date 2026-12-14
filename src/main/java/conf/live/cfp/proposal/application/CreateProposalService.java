@@ -20,7 +20,7 @@ public class CreateProposalService implements CreateProposalUseCase {
 
 	@Override
 	public Proposal create(CreateProposalCommand command) {
-		Proposal proposal = Proposal.create(ProposalId.generate(), command.conferenceId(), command.speakerId(),
+		Proposal proposal = Proposal.create(ProposalId.generate(), command.eventId(), command.speakerId(),
 				command.title(), command.description(), clock.instant());
 		return repository.save(proposal);
 	}
