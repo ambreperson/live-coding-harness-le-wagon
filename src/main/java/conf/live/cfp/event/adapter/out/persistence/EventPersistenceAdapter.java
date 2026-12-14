@@ -26,7 +26,7 @@ class EventPersistenceAdapter implements EventRepository {
 
 	@Override
 	public List<Event> findAll() {
-		throw new UnsupportedOperationException("not implemented yet");
+		return jpaRepository.findAll().stream().map(EventPersistenceAdapter::toDomain).toList();
 	}
 
 	@Override
