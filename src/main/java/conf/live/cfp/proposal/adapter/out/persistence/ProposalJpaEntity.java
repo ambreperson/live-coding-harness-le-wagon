@@ -21,7 +21,7 @@ class ProposalJpaEntity {
 	private UUID id;
 
 	@Column(nullable = false)
-	private UUID conferenceId;
+	private UUID eventId;
 
 	@Column(nullable = false)
 	private UUID speakerId;
@@ -42,10 +42,10 @@ class ProposalJpaEntity {
 	protected ProposalJpaEntity() {
 	}
 
-	ProposalJpaEntity(UUID id, UUID conferenceId, UUID speakerId, String title, String description,
+	ProposalJpaEntity(UUID id, UUID eventId, UUID speakerId, String title, String description,
 			ProposalStatus status, Instant createdAt) {
 		this.id = id;
-		this.conferenceId = conferenceId;
+		this.eventId = eventId;
 		this.speakerId = speakerId;
 		this.title = title;
 		this.description = description;
@@ -57,8 +57,8 @@ class ProposalJpaEntity {
 		return id;
 	}
 
-	UUID getConferenceId() {
-		return conferenceId;
+	UUID getEventId() {
+		return eventId;
 	}
 
 	UUID getSpeakerId() {
