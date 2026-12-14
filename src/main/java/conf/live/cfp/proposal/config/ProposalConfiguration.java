@@ -15,9 +15,7 @@ import conf.live.cfp.proposal.application.port.out.ProposalRepository;
 class ProposalConfiguration {
 
 	@Bean
-	CreateProposalUseCase createProposalUseCase(ProposalRepository repository, Clock clock) {
-		// TEMPORARY: every event is considered known until the event domain is integrated (Phase 6).
-		EventCatalog eventCatalog = id -> true;
+	CreateProposalUseCase createProposalUseCase(ProposalRepository repository, EventCatalog eventCatalog, Clock clock) {
 		return new CreateProposalService(repository, eventCatalog, clock);
 	}
 }
