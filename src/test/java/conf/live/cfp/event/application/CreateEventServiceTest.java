@@ -1,6 +1,7 @@
 package conf.live.cfp.event.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
 
@@ -8,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import conf.live.cfp.event.application.port.in.CreateEventCommand;
 import conf.live.cfp.event.domain.Event;
+import conf.live.cfp.event.domain.InvalidEventException;
 
 class CreateEventServiceTest {
 
@@ -23,5 +25,14 @@ class CreateEventServiceTest {
 
 		assertThat(created.id()).isNotNull();
 		assertThat(repo.findAll()).contains(created);
+	}
+
+	@Test
+	void should_refuse_an_invalid_event_and_store_nothing() {
+		LocalDate deadlineAfterDate = DATE.plusDays(1);
+
+		assertThatThrownBy(() -> service.create(new CreateEventCommand("Devoxx", DATE, deadlineAfterDate)))
+				.isInstanceOf(InvalidEventException.class);
+		assertThat(repo.findAll()).isEmpty();
 	}
 }
