@@ -46,4 +46,10 @@ class EventTest {
 		assertThatThrownBy(() -> Event.create(ID, "Devoxx", DATE, null))
 				.isInstanceOf(InvalidEventException.class);
 	}
+
+	@Test
+	void should_reject_a_deadline_after_the_event_date() {
+		assertThatThrownBy(() -> Event.create(ID, "Devoxx", DATE, DATE.plusDays(1)))
+				.isInstanceOf(InvalidEventException.class);
+	}
 }
