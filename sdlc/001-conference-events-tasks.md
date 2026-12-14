@@ -12,20 +12,20 @@ Convention de nommage : `EventId` existe dans `event/domain` et dans `proposal/d
 ### Phase 0: contrats et renommage (séquentielle, bloquante)
 _Dépend de : rien. Bloque toutes les autres phases. Aucune phase ne peut tourner en parallèle de celle-ci._
 
-- [ ] Relever la ligne de base : lancer `./mvnw -o test` sur la branche `feature/001-conference-events` et noter le résultat (X/Y tests verts) dans la description de la PR
-- [ ] Créer `src/main/java/conf/live/cfp/event/domain/InvalidEventException.java` : `RuntimeException` avec un constructeur `(String message)`, sur le modèle de `proposal/domain/InvalidProposalException.java`
-- [ ] Créer `event/domain/EventId.java` : record `EventId(UUID value)` avec la même règle de nullité que `proposal/domain/ConferenceId.java`, et `static EventId generate()` renvoyant `new EventId(UUID.randomUUID())` (corps réel, pas de placeholder)
-- [ ] Créer `event/domain/Event.java` : classe `final` avec les champs `EventId id`, `String name`, `LocalDate date`, `LocalDate cfpDeadline`, un constructeur privé, les accesseurs `id()`, `name()`, `date()`, `cfpDeadline()`, et `public static Event restore(EventId id, String name, LocalDate date, LocalDate cfpDeadline)` qui affecte les champs sans valider
-- [ ] Ajouter à `Event.java` la signature `public static Event create(EventId id, String name, LocalDate date, LocalDate cfpDeadline)` avec pour corps `throw new UnsupportedOperationException("Phase 1")` (placeholder, remplacé en Phase 1)
-- [ ] Créer `event/application/port/in/CreateEventCommand.java` : record `CreateEventCommand(String name, LocalDate date, LocalDate cfpDeadline)`
-- [ ] Créer `event/application/port/in/CreateEventUseCase.java` : interface avec `Event create(CreateEventCommand command)`
-- [ ] Créer `event/application/port/in/ListEventsUseCase.java` : interface avec `List<Event> list()`
-- [ ] Créer `event/application/port/out/EventRepository.java` : interface avec `Event save(Event event)`, `List<Event> findAll()`, `Optional<Event> findById(EventId id)`
-- [ ] Renommer `proposal/domain/ConferenceId.java` en `proposal/domain/EventId.java` (`git mv`), renommer le record en `EventId`, adapter la Javadoc (« Reference to an event, owned by the event domain »)
-- [ ] Remplacer toutes les occurrences de `ConferenceId` par `EventId` dans `src/main` et `src/test` (y compris `Proposal.java`, `CreateProposalCommand.java`, `CreateProposalRequest.java`, `ProposalPersistenceAdapter.java`, les tests du domaine `proposal`, et les noms de variables `conferenceId` associés), sans changer de comportement
-- [ ] Renommer le champ `conferenceId` en `eventId` dans `CreateProposalRequest`, `CreateProposalCommand`, `Proposal` et `ProposalJpaEntity` (et les accesseurs, et la colonne persistée `conference_id` en `event_id`), dans `src/main` et `src/test`
-- [ ] Créer `proposal/application/port/out/EventCatalog.java` : interface avec `boolean exists(EventId id)` (`EventId` du domaine `proposal`)
-- [ ] Vérifier la compilation et la suite : `./mvnw -o test` doit afficher le même nombre de tests verts que la ligne de base
+- [x] Relever la ligne de base : lancer `./mvnw -o test` sur la branche `feature/001-conference-events` et noter le résultat (X/Y tests verts) dans la description de la PR
+- [x] Créer `src/main/java/conf/live/cfp/event/domain/InvalidEventException.java` : `RuntimeException` avec un constructeur `(String message)`, sur le modèle de `proposal/domain/InvalidProposalException.java`
+- [x] Créer `event/domain/EventId.java` : record `EventId(UUID value)` avec la même règle de nullité que `proposal/domain/ConferenceId.java`, et `static EventId generate()` renvoyant `new EventId(UUID.randomUUID())` (corps réel, pas de placeholder)
+- [x] Créer `event/domain/Event.java` : classe `final` avec les champs `EventId id`, `String name`, `LocalDate date`, `LocalDate cfpDeadline`, un constructeur privé, les accesseurs `id()`, `name()`, `date()`, `cfpDeadline()`, et `public static Event restore(EventId id, String name, LocalDate date, LocalDate cfpDeadline)` qui affecte les champs sans valider
+- [x] Ajouter à `Event.java` la signature `public static Event create(EventId id, String name, LocalDate date, LocalDate cfpDeadline)` avec pour corps `throw new UnsupportedOperationException("Phase 1")` (placeholder, remplacé en Phase 1)
+- [x] Créer `event/application/port/in/CreateEventCommand.java` : record `CreateEventCommand(String name, LocalDate date, LocalDate cfpDeadline)`
+- [x] Créer `event/application/port/in/CreateEventUseCase.java` : interface avec `Event create(CreateEventCommand command)`
+- [x] Créer `event/application/port/in/ListEventsUseCase.java` : interface avec `List<Event> list()`
+- [x] Créer `event/application/port/out/EventRepository.java` : interface avec `Event save(Event event)`, `List<Event> findAll()`, `Optional<Event> findById(EventId id)`
+- [x] Renommer `proposal/domain/ConferenceId.java` en `proposal/domain/EventId.java` (`git mv`), renommer le record en `EventId`, adapter la Javadoc (« Reference to an event, owned by the event domain »)
+- [x] Remplacer toutes les occurrences de `ConferenceId` par `EventId` dans `src/main` et `src/test` (y compris `Proposal.java`, `CreateProposalCommand.java`, `CreateProposalRequest.java`, `ProposalPersistenceAdapter.java`, les tests du domaine `proposal`, et les noms de variables `conferenceId` associés), sans changer de comportement
+- [x] Renommer le champ `conferenceId` en `eventId` dans `CreateProposalRequest`, `CreateProposalCommand`, `Proposal` et `ProposalJpaEntity` (et les accesseurs, et la colonne persistée `conference_id` en `event_id`), dans `src/main` et `src/test`
+- [x] Créer `proposal/application/port/out/EventCatalog.java` : interface avec `boolean exists(EventId id)` (`EventId` du domaine `proposal`)
+- [x] Vérifier la compilation et la suite : `./mvnw -o test` doit afficher le même nombre de tests verts que la ligne de base
 
 ### Phase 1: invariants du domaine `event` (parallèle)
 _Dépend de : Phase 0. Peut tourner en parallèle avec les Phases 2, 3, 4 et 5 : seuls `Event.java`, `EventId.java` et leurs tests sont touchés, et aucune autre phase n'édite ces fichiers._
