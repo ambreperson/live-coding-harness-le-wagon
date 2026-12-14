@@ -34,4 +34,10 @@ class EventTest {
 		assertThatThrownBy(() -> Event.create(ID, tooLong, DATE, CFP_DEADLINE))
 				.isInstanceOf(InvalidEventException.class);
 	}
+
+	@Test
+	void should_reject_a_missing_date() {
+		assertThatThrownBy(() -> Event.create(ID, "Devoxx", null, CFP_DEADLINE))
+				.isInstanceOf(InvalidEventException.class);
+	}
 }

@@ -28,6 +28,9 @@ public final class Event {
 		if (name == null || name.isBlank()) {
 			throw new InvalidEventException("event name is required");
 		}
+		if (date == null) {
+			throw new InvalidEventException("event date is required");
+		}
 		String trimmed = name.strip();
 		if (trimmed.length() > NAME_MAX_LENGTH) {
 			throw new InvalidEventException("event name must not exceed " + NAME_MAX_LENGTH + " characters");
