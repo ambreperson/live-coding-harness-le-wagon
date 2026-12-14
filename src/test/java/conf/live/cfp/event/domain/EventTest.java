@@ -52,4 +52,17 @@ class EventTest {
 		assertThatThrownBy(() -> Event.create(ID, "Devoxx", DATE, DATE.plusDays(1)))
 				.isInstanceOf(InvalidEventException.class);
 	}
+
+	@Test
+	void should_accept_a_deadline_on_the_event_date() {
+		Event event = Event.create(ID, "Devoxx", DATE, DATE);
+
+		assertThat(event.cfpDeadline()).isEqualTo(DATE);
+	}
+
+	@Test
+	void should_reject_a_missing_id() {
+		assertThatThrownBy(() -> Event.create(null, "Devoxx", DATE, CFP_DEADLINE))
+				.isInstanceOf(InvalidEventException.class);
+	}
 }

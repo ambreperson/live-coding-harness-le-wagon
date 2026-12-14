@@ -25,6 +25,9 @@ public final class Event {
 
 	/** Creates a new event, enforcing the creation invariants. */
 	public static Event create(EventId id, String name, LocalDate date, LocalDate cfpDeadline) {
+		if (id == null) {
+			throw new InvalidEventException("event id is required");
+		}
 		if (name == null || name.isBlank()) {
 			throw new InvalidEventException("event name is required");
 		}
